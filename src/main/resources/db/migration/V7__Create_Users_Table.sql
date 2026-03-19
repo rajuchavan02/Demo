@@ -1,0 +1,6 @@
+CREATE TABLE users (
+    id BIGSERIAL PRIMARY KEY,
+    user_name VARCHAR(255),
+    password VARCHAR(255),
+    role VARCHAR(100)
+);
