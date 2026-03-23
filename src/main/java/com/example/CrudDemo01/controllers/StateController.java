@@ -4,6 +4,9 @@ import com.example.CrudDemo01.dtos.StateDTO;
 import com.example.CrudDemo01.entities.State;
 import com.example.CrudDemo01.services.StateService;
 import com.example.CrudDemo01.services.StateServiceImpl;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -20,6 +23,11 @@ public class StateController {
     private final StateService stateService;
 
     @GetMapping
+    @Operation(summary = "Search state", description = "return the list of the state")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200" ,description = "state Fetch Susseccfully"),
+            @ApiResponse(responseCode = "400",description = "Invalid state")
+    })
     public ResponseEntity<Page<StateDTO>> getAllStateRecord(
             @RequestParam(required = false) String search,
             @RequestParam(required = false, defaultValue = "0") int page,
@@ -39,6 +47,7 @@ public class StateController {
     }
 
     @GetMapping("/{id}")
+
     public ResponseEntity<StateDTO> getStatedById(@PathVariable Long id){
             StateDTO state= stateService.getStateRecordById(id);
             return ResponseEntity.ok(state);

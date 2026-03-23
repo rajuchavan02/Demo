@@ -4,6 +4,8 @@ import com.example.CrudDemo01.dtos.CityDTO;
 import com.example.CrudDemo01.entities.City;
 import com.example.CrudDemo01.entities.State;
 import jakarta.persistence.criteria.Join;
+import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.Root;
 import org.springframework.data.jpa.domain.Specification;
 
 public class CitySpecification {
@@ -14,6 +16,7 @@ public class CitySpecification {
                 .where(cityNameContains(cityDTO.getCityName()))
                 .and(hasStateId(cityDTO.getStateId()))
                 .and(hasStateName(cityDTO.getCityName()));
+//                .and(stateNameLike(cityDTO.))
     }
 
     // Filter by city name (LIKE)
@@ -53,6 +56,24 @@ public class CitySpecification {
                     stateName.toLowerCase()
             );
         };
+    }
+
+    public static Specification<City> stateNameLike(String stateName){
+        return (root, query, cb) ->{
+            if (stateName==null || stateName.isBlank()){
+                return cb.conjunction();
+            }
+            Join<City,State> state = stateJoin(root);
+            return cb.like(
+                    cb.lower(state.get("stateName")),
+                    "%"+ stateName.toLowerCase()+ "%"
+            );
+        };
+    }
+
+    public static Join<City ,State> stateJoin(Root<City> root){
+        return root.join("state", JoinType.LEFT);
+
     }
 
 

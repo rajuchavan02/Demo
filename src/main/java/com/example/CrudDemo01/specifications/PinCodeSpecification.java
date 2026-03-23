@@ -29,7 +29,7 @@ public class PinCodeSpecification {
 
     public static Specification<PinCode> hasCityId(Long cityId){
         return (root, query, cb) -> {
-            if (cityId ==null){
+            if (cityId ==null || cityId==0){
                 return cb.conjunction();
             }
             Join<PinCode, City> cityJoin =
